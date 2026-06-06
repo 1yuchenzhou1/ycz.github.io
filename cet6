@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>英语六级 | 系统化学习思路指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f7ff 0%, #e9eef4 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* 头部 Hero 区域 */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2b5c6f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .sub {
+            font-size: 1.15rem;
+            color: #3e5a6b;
+            border-bottom: 2px solid rgba(43, 92, 111, 0.25);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            margin-top: 0.25rem;
+            font-weight: 500;
+        }
+
+        .badge-row {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: white;
+            backdrop-filter: blur(2px);
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            border: 1px solid #cbdbe6;
+            color: #1f5e72;
+        }
+
+        /* 网格布局 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0,0,0,0.02);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 36px -14px rgba(0, 32, 54, 0.12);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.8rem 0.8rem 1.8rem;
+            border-bottom: 1px solid #e2edf2;
+        }
+
+        .card-header h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #174d5e;
+        }
+
+        .card-header h2 span.emoji {
+            font-size: 1.8rem;
+        }
+
+        .card-content {
+            padding: 1.2rem 1.8rem 1.8rem 1.8rem;
+        }
+
+        .list-tips {
+            list-style: none;
+            margin: 0;
+        }
+
+        .list-tips li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.45;
+            font-size: 0.98rem;
+            color: #1e3b4a;
+        }
+
+        .list-tips li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #2f8b9c;
+            font-weight: 600;
+        }
+
+        .highlight {
+            background: #eef4fc;
+            border-left: 4px solid #2f8b9c;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1rem;
+            margin: 1.2rem 0 0.5rem 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #0c4e5e;
+        }
+
+        .phase-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .phase-item {
+            background: #f8fafd;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1.2rem;
+            border: 1px solid #dfecf0;
+        }
+
+        .phase-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #1b6b7c;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .phase-desc {
+            font-size: 0.9rem;
+            color: #2d4f5e;
+            line-height: 1.45;
+            padding-left: 1.2rem;
+            border-left: 2px solid #bdd8e0;
+        }
+
+        .strategy-tag {
+            display: inline-block;
+            background: #d4e7ed;
+            color: #145c6e;
+            border-radius: 40px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* 底部时间表 & 资源 */
+        .timeline-section {
+            background: white;
+            border-radius: 1.8rem;
+            margin-top: 1rem;
+            padding: 1.8rem;
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.05);
+            border: 1px solid #e2edf2;
+        }
+
+        .timeline-section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #144d5e;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timeline-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            justify-content: space-between;
+        }
+
+        .timeline-card {
+            flex: 1;
+            min-width: 170px;
+            background: #f7fafc;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            border-left: 4px solid #3b9fb1;
+        }
+
+        .timeline-card strong {
+            display: block;
+            font-size: 1.1rem;
+            color: #0d5f70;
+            margin-bottom: 0.6rem;
+        }
+
+        .resource-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .resource-item {
+            background: #eef2f5;
+            border-radius: 2rem;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #285f6e;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde5, transparent);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.8rem;
+            color: #5f7f8c;
+            border-top: 1px solid #cddfe6;
+            padding-top: 1.8rem;
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .card-header h2 {
+                font-size: 1.4rem;
+            }
+            .card-content {
+                padding: 1rem 1.3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 头部信息 -->
+    <div class="hero">
+        <h1>📘 英语六级 · 系统学习思路</h1>
+        <div class="sub">从战略到执行 | 科学提分 · 能力进阶</div>
+        <div class="badge-row">
+            <span class="badge">🎯 目标 580+</span>
+            <span class="badge">🧠 认知强化</span>
+            <span class="badge">📅 3~4个月周期</span>
+            <span class="badge">⚡ 真题驱动</span>
+        </div>
+    </div>
+
+    <!-- 四大核心板块 -->
+    <div class="grid">
+        <!-- 1. 词汇 & 长难句 -->
+        <div class="card">
+            <div class="card-header">
+                <h2><span class="emoji">📚</span> 词汇 · 长难句</h2>
+            </div>
+            <div class="card-content">
+                <ul class="list-tips">
+                    <li><strong>高频词根 + 语境记忆</strong> — 利用词源学串联同根词，结合真题例句反复巩固。</li>
+                    <li><strong>六级核心2000词</strong> — 分单元循环背诵，利用艾宾浩斯遗忘曲线复习表。</li>
+                    <li><strong>长难句突破</strong> — 每日分析3个真题长难句，划分主谓宾及修饰成分，做到30秒内读懂逻辑。</li>
+                    <li><strong>碎片化工具</strong> — 单词APP（墨墨/不背单词）搭配生词本，针对熟词僻义专项整理。</li>
+                </ul>
+                <div class="highlight">
+                    💡 建议：第一轮快速过词意，第二轮重点掌握搭配和派生词，第三轮利用阅读反推生词。
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 听力阶梯训练 -->
+        <div class="card">
+            <div class="card-header">
+                <h2><span class="emoji">🎧</span> 听力 · 精听泛听</h2>
+            </div>
+            <div class="card-content">
+                <ul class="list-tips">
+                    <li><strong>真题精听五步法</strong> — 盲听→逐句听写→对照原文→分析失音连读→影子跟读。</li>
+                    <li><strong>讲座/长对话逻辑预判</strong> — 扫读选项，预测主题，注意转折词(but, however)与强调语气。</li>
+                    <li><strong>泛听磨耳朵</strong> — BBC 6 Minute English、VOA常速、TED演讲，培养语感和反应速度。</li>
+                    <li><strong>题型策略</strong> — 新闻部分抓导语，长对话遵循问答逻辑，篇章听力锁定信号词。</li>
+                </ul>
+                <div class="highlight">
+                    🎯 目标：保证Section C 篇章听力正确率 ≥ 70%，每天坚持30min沉浸式精听。
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 阅读满分逻辑 -->
+        <div class="card">
+            <div class="card-header">
+                <h2><span class="emoji">📖</span> 阅读 · 速度与精度</h2>
+            </div>
+            <div class="card-content">
+                <ul class="list-tips">
+                    <li><strong>选词填空</strong> — 标注选项词性，根据语法+上下文逻辑快速匹配，切勿恋战（限时8min）。</li>
+                    <li><strong>长篇阅读匹配</strong> — 先读题干划关键词，原文定位同义替换，训练“扫读+略读”能力。</li>
+                    <li><strong>仔细阅读</strong> — 主旨题抓首尾段落，细节题定位原文，态度题留意形容词/副词情感色彩。</li>
+                    <li><strong>外刊拓展</strong> — 每周精读2篇《经济学人》或《卫报》短文，积累学术表达与逻辑链。</li>
+                </ul>
+                <div class="highlight">
+                    ✍️ 关键点：仔细阅读每题约9-10分钟，避免主观臆断，答案一定源于原文改写。
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 翻译与写作 -->
+        <div class="card">
+            <div class="card-header">
+                <h2><span class="emoji">✍️</span> 翻译 · 写作模板化</h2>
+            </div>
+            <div class="card-content">
+                <ul class="list-tips">
+                    <li><strong>翻译三步闭环</strong> — 拆分主干→处理修饰成分→升级句式（定语从句/非谓语），避免中式英语。</li>
+                    <li><strong>文化类词汇库</strong> — 积累传统文化、社会发展专题词汇（四大发明、一带一路等）。</li>
+                    <li><strong>写作逻辑框架</strong> — 现象分析、观点对比、问题解决三大模板，打造个性化句型库。</li>
+                    <li><strong>批改反馈</strong> — 利用批改网或与同学互评，避免低级语法错误，积累高级替换词。</li>
+                </ul>
+                <div class="highlight">
+                    🌟 每周2篇作文+2篇翻译真题，对照范文提炼亮点表达，形成专属语料本。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分阶段学习思路 + 时间轴 -->
+    <div class="timeline-section">
+        <h3>📌 三阶段备考思路 <span style="font-size: 0.9rem;">(科学节奏)</span></h3>
+        <div class="phase-wrapper">
+            <div class="phase-item">
+                <div class="phase-title"><span>🔰 基础夯实期 | 第1-6周</span></div>
+                <div class="phase-desc">
+                    核心词汇过2遍 + 长难句每日3句 + 听力真题泛听磨耳 + 阅读方法论入门。<br>
+                    重点：攻克六级高频词根，精听5套真题Section A/B，建立错题本。
+                </div>
+            </div>
+            <div class="phase-item">
+                <div class="phase-title"><span>⚙️ 强化提升期 | 第7-12周</span></div>
+                <div class="phase-desc">
+                    真题分项突破（近8年真题） + 听力影子跟读 + 阅读限时训练（每篇≤10分钟） + 翻译写作每周各2篇。<br>
+                    重点：整理听力同义转述规律，阅读错题溯源题型薄弱点，总结翻译句式模板。
+                </div>
+            </div>
+            <div class="phase-item">
+                <div class="phase-title"><span>🚀 冲刺模考期 | 第13-16周</span></div>
+                <div class="phase-desc">
+                    全真模拟（严格按考试时间） + 错题复盘 + 考前重点背诵写作高级表达 + 听力保持题感。<br>
+                    重点：近3年真题刷2遍，分析出题高频考点，调整心态与答题节奏。
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>🗓️ 每周典型时间表 (兼顾课业/在职)</h3>
+        <div class="timeline-grid">
+            <div class="timeline-card">
+                <strong>🌅 早晨 (20-30min)</strong>
+                碎片听力/VOA慢速泛听，或复习高频词50个。
+            </div>
+            <div class="timeline-card">
+                <strong>🌞 白天 (自主安排)</strong>
+                利用通勤/午休碎片时间，APP刷词或阅读外刊短篇。
+            </div>
+            <div class="timeline-card">
+                <strong>🌙 晚间 (1.5-2h)</strong>
+                真题专项：周一听力精听，周二/四阅读训练，周三翻译+写作，周五复盘错题，周末整套模考。
+            </div>
+            <div class="timeline-card">
+                <strong>📈 周日回顾</strong>
+                整理本周生词本+错题集，针对性补弱，调整下周计划。
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>🧰 推荐资源工具箱</h3>
+        <div class="resource-list">
+            <span class="resource-item">📖 《华研外语/星火英语六级真题》</span>
+            <span class="resource-item">🎧 每日英语听力APP (六级真题专区)</span>
+            <span class="resource-item">📱 不背单词 / 墨墨背单词 (六级词库)</span>
+            <span class="resource-item">📰 中国日报双语新闻 / 经济学人双语</span>
+            <span class="resource-item">📺 B站：烤鸭TV/我是瑞思拜 (六级技巧)</span>
+            <span class="resource-item">📝 Grammarly + 微软爱写作 (作文批改)</span>
+        </div>
+        <div class="highlight" style="margin-top: 1rem;">
+            💡 核心思路：真题为根本 + 弱项定向突破 + 持续英语环境输入输出。保持稳定节奏远比突击有效。
+        </div>
+    </div>
+
+    <!-- 附加技巧：心态及考前策略 -->
+    <div class="grid" style="margin-top: 1rem;">
+        <div class="card">
+            <div class="card-header">
+                <h2><span class="emoji">🧘</span> 心态 & 考场策略</h2>
+            </div>
+            <div class="card-content">
+                <ul class="list-tips">
+                    <li><strong>模拟考试环境</strong> — 严格卡时间，用答题卡填涂，提前适应考试压力。</li>
+                    <li><strong>听力预读原则</strong> — 利用direction时间快速扫读选项，标记差异点。</li>
+                    <li><strong>阅读顺序优化</strong> — 建议：仔细阅读 → 长篇匹配 → 选词填空（性价比最高优先）。</li>
+                    <li><strong>写作与翻译卷面</strong> — 段落清晰、字迹工整，首尾句式出彩即可。</li>
+                    <li><strong>复盘方法论</strong> — 建立电子错题本，记录错误类型（词汇/逻辑/语法），每周复盘一次。</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h2><span class="emoji">🎯</span> 各题型目标分数参考</h2>
+            </div>
+            <div class="card-content">
+                <ul class="list-tips">
+                    <li>📢 听力 (248.5分) → 目标 180+ ，长对话错≤2，篇章错≤3。</li>
+                    <li>📖 阅读 (248.5分) → 目标 190+ ，仔细阅读争取全对或错1个。</li>
+                    <li>✏️ 写作&翻译 (212分) → 合分目标 150+ ，作文结构完整无偏题，翻译达意流畅。</li>
+                    <li>🏆 总分目标 通过线425 → 保底计划，冲击550+需要加强听力+阅读主观失误率。</li>
+                </ul>
+                <div class="highlight" style="margin-top: 0.5rem;">
+                    📈 关键在于：每次真题后统计正确率，针对薄弱题型进行“超量练习”。
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 总结金句 -->
+    <footer>
+        🌟 坚持系统规划 + 主动思考 + 有效复盘 = 从容过六级，英语能力层级跃升。<br>
+        © 六级备考思路 — 按需调整，拒绝无效刷题，让每一个学习动作都指向提分。
+    </footer>
+</div>
+</body>
+</html>
